@@ -1,16 +1,6 @@
-import { couple, compliments, events, stories } from "./details.js";
+import { couple, compliments, events, story } from "./details.js";
 
 const find = (selector) => document.querySelector(selector);
-const requested = new URLSearchParams(location.search)
-  .get("event")
-  ?.trim()
-  .toLowerCase();
-const mode = ["both", "engagement"].includes(requested)
-  ? requested
-  : "marriage";
-const both = mode === "both";
-const selected = both ? [events.engagement, events.marriage] : [events[mode]];
-const first = selected[0];
 
 function element(tag, className, text = "") {
   const node = document.createElement(tag);
@@ -60,7 +50,7 @@ function renderEvent(event) {
   find(".event-grid").append(card);
 
   const block = element("div", "venue-block");
-  if (both) block.append(element("h3", "venue-label", label));
+  block.append(element("h3", "venue-label", label));
   const address = element("p", "serif venue-address", venueName);
   address.append(document.createElement("br"), venueAddress);
   const map = element("div", "venue-map");
@@ -82,18 +72,14 @@ function renderEvent(event) {
 
 function renderInvitation() {
   renderCouple();
-  const dates = selected.map((event) => event.dateShort).join(" · ");
+  const dates = events.map((event) => event.dateShort).join("  |  ");
   find(".invite-subtitle").textContent =
-    "Tap to open your invitation to our " +
-    (both ? "Engagement & Wedding" : first.label);
-  find(".invite-date-badge").textContent = both ? dates : first.dateLong;
+    "Tap to open your invitation to our Wedding & Reception";
+  find(".invite-date-badge").textContent = dates;
   find(".footer-date").textContent = dates;
-  find(".story h2").textContent = stories[mode].title;
-  find(".story-text").textContent = stories[mode].text;
-  find(".details h2").textContent = both ? "Wedding Events" : first.label;
-  find(".venue .eyebrow").textContent = both ? "The Venues" : "The Venue";
-  find(".venue h2").textContent = both ? "Where To Find Us" : first.venueName;
-  selected.forEach(renderEvent);
+  find(".story h2").textContent = story.title;
+  find(".story-text").textContent = story.text;
+  events.forEach(renderEvent);
 }
 
 function decorate() {
