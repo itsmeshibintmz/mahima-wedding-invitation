@@ -1,13 +1,13 @@
 export const couple = [
   {
-    name: "Martin",
-    fullName: "Martin Charles",
+    name: "Arjun",
+    fullName: "Arjun Rao",
     parents: "Mr. Charles A Z & Mrs. Elizabeth Sebastian",
     address: ["Aiyammathra House", "Chengalam South P.O, Kottayam"],
   },
   {
-    name: "Silpa",
-    fullName: "Silpa Mathew",
+    name: "Mahima",
+    fullName: "Mahima John",
     parents: "Mr. Mathew Joseph & Mrs. Sherly Mathew",
     address: ["Plathara House", "Anickadu East P.O, Kottayam"],
   },
@@ -17,8 +17,8 @@ export const events = [
   {
     label: "Wedding Ceremony",
     time: "11:00 AM",
-    dateLong: "Thursday, 29th October 2026",
-    dateShort: "29 · 10 · 2026",
+    dateLong: "Sunday, 24th January 2027",
+    dateShort: "24 · 01 · 2027",
     venueName: "Lourde Forane Church",
     venueAddress: "Kottayam, Kerala",
     mapEmbedQuery: "Lourde Forane Church, Kottayam",
@@ -29,8 +29,8 @@ export const events = [
   {
     label: "Reception",
     time: "6:00 PM",
-    dateLong: "Friday, 30th October 2026",
-    dateShort: "30 · 10 · 2026",
+    dateLong: "Saturday, 30th January 2027",
+    dateShort: "30 · 01 · 2027",
     venueName: "Windsor Castle",
     venueAddress: "Kottayam, Kerala",
     mapEmbedQuery: "Windsor Castle, Kottayam, Kerala",
@@ -43,5 +43,5 @@ export const events = [
 
 export const story = {
   title: "Join Us For Our Wedding & Reception",
-  text: "We would be honoured to have you by our side as we exchange vows. The following evening, join us again for dinner and a celebration with the people we love most.",
+  text: "We would be honoured to have you by our side as we exchange vows. Join us again at our reception for dinner and a celebration with the people we love most.",
 };
